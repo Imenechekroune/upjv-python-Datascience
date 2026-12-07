@@ -21,6 +21,7 @@ Python & Data Science réalisés sur Google Colab.
 | TD6 | (td06_enonce.ipynb) | :white_check_mark: |
 | TD7| (td07_enonce.ipynb) | :white_check_mark: |
 | TD8| (td08_enonce.ipynb) | :white_check_mark: |
+| TD10| (td10_enonce.ipynb) | :white_check_mark: |
 
 ## Crédits
 
