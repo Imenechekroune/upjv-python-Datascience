@@ -48,7 +48,7 @@ jobs:
       - name: Télécharger les fichiers de test
         if: env.SKIP != '1'
         run: |
-          BASE="https://raw.githubusercontent.com/Maxencegu/python-datascience-l3/main/templates/tests"
+          BASE="https://raw.githubusercontent.com/Maxencegu/python-datascience-m1/main/templates/tests"
           curl -f -o run_tests.py "$BASE/run_tests.py"
           if ! curl -f -o expected.json "$BASE/${TD}_expected.json"; then
             echo "⚠️ Aucun fichier de test trouvé pour ${TD} — tests ignorés"
@@ -59,6 +59,11 @@ jobs:
             # « TD03/td03_enonce.ipynb ») n'est pas ignoré : run_tests.py échoue et indique le nom attendu.
             echo "⚠️ Aucun notebook ${TD} déposé sur la branche — tests ignorés pour ce push"
             echo "SKIP=1" >> $GITHUB_ENV
+          fi
+
+      - name: Lancer les tests
+        if: env.SKIP != '1'
+        run: python run_tests.py "${TD}_enonce.ipynb" expected.json
           fi
 
       - name: Lancer les tests
